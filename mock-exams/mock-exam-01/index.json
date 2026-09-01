@@ -1,0 +1,52 @@
+{
+  "title": "Mock Exam 01 — Timed, Scored",
+  "description": "Five tasks, 35 minutes, no hints. Real CKA phrasing and weighting.",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh"
+    },
+    "steps": [
+      {
+        "title": "Q1 — RBAC (8 pts)",
+        "text": "step1.md",
+        "verify": "step1-verify.sh"
+      },
+      {
+        "title": "Q2 — Scheduling (7 pts)",
+        "text": "step2.md",
+        "verify": "step2-verify.sh"
+      },
+      {
+        "title": "Q3 — Networking (9 pts)",
+        "text": "step3.md",
+        "verify": "step3-verify.sh"
+      },
+      {
+        "title": "Q4 — Storage (6 pts)",
+        "text": "step4.md",
+        "verify": "step4-verify.sh"
+      },
+      {
+        "title": "Q5 — Troubleshooting (10 pts)",
+        "text": "step5.md",
+        "verify": "step5-verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    },
+    "assets": {
+      "host01": [
+        {
+          "file": "break.sh",
+          "target": "/opt",
+          "chmod": "+x"
+        }
+      ]
+    }
+  },
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  }
+}

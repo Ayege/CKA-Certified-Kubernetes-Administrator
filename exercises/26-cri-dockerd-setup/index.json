@@ -1,0 +1,28 @@
+{
+  "title": "26 — cri-dockerd Runtime Switch",
+  "description": "Install cri-dockerd on a worker and switch the kubelet over to it. Advanced.",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh"
+    },
+    "steps": [
+      {
+        "title": "Install cri-dockerd on node01",
+        "text": "step1.md",
+        "verify": "step1-verify.sh"
+      },
+      {
+        "title": "Switch the kubelet over",
+        "text": "step2.md",
+        "verify": "step2-verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  },
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  }
+}

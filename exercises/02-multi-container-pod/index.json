@@ -1,0 +1,23 @@
+{
+  "title": "02 — Multi-Container Pod (Native Sidecar)",
+  "description": "Build a native sidecar with restartPolicy Always on an init container, sharing an emptyDir.",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh"
+    },
+    "steps": [
+      {
+        "title": "Build the sidecar pod",
+        "text": "step1.md",
+        "verify": "step1-verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  },
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node"
+  }
+}

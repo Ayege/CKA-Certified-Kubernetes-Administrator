@@ -1,0 +1,12 @@
+{
+  "title": "TITLE HERE",
+  "description": "One sentence, present tense, saying what the learner will do.",
+  "details": {
+    "intro": { "text": "intro.md", "background": "background.sh" },
+    "steps": [
+      { "title": "Step 1", "text": "step1.md", "verify": "step1-verify.sh" }
+    ],
+    "finish": { "text": "finish.md" }
+  },
+  "backend": { "imageid": "kubernetes-kubeadm-1node" }
+}

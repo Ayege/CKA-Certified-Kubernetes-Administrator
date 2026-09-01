@@ -1,0 +1,28 @@
+{
+  "title": "27 — CNI: Tigera Operator & Calico",
+  "description": "Find the real pod CIDR, install the Tigera operator, and configure Calico to match it.",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh"
+    },
+    "steps": [
+      {
+        "title": "Find the CIDR and install the operator",
+        "text": "step1.md",
+        "verify": "step1-verify.sh"
+      },
+      {
+        "title": "Configure the Installation",
+        "text": "step2.md",
+        "verify": "step2-verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  },
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  }
+}

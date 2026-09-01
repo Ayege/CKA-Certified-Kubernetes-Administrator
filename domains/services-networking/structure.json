@@ -1,0 +1,18 @@
+{
+  "title": "Services & Networking (20%)",
+  "description": "NetworkPolicy, Ingress, Gateway API.",
+  "items": [
+    {
+      "path": "../../exercises/05-networkpolicy"
+    },
+    {
+      "path": "../../exercises/15-gateway-api"
+    },
+    {
+      "path": "../../exercises/19-ingress-classic"
+    },
+    {
+      "path": "../../exercises/28-network-policy-complex"
+    }
+  ]
+}

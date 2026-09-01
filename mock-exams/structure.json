@@ -1,0 +1,12 @@
+{
+  "title": "CKA — Mock Exams",
+  "description": "Timed, scored, multi-domain. Run these in the last week.",
+  "items": [
+    {
+      "path": "mock-exam-01"
+    },
+    {
+      "path": "mock-exam-02"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Storage (10%)",
+  "description": "PV, PVC, StorageClasses and binding modes.",
+  "items": [
+    {
+      "path": "../../exercises/12-storage-pv-pvc"
+    },
+    {
+      "path": "../../exercises/25-storage-waitforfirstconsumer"
+    }
+  ]
+}

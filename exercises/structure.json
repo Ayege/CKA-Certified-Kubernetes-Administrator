@@ -1,0 +1,99 @@
+{
+  "title": "CKA — All 31 Exercises",
+  "description": "Every exercise from the CKA guide, as a graded hands-on scenario. In order.",
+  "items": [
+    {
+      "path": "01-pod-basics"
+    },
+    {
+      "path": "02-multi-container-pod"
+    },
+    {
+      "path": "03-configmap-secret"
+    },
+    {
+      "path": "04-rbac"
+    },
+    {
+      "path": "05-networkpolicy"
+    },
+    {
+      "path": "06-deployment-rollout"
+    },
+    {
+      "path": "07-statefulset"
+    },
+    {
+      "path": "08-node-drain-cordon"
+    },
+    {
+      "path": "09-kubeadm-upgrade"
+    },
+    {
+      "path": "10-static-pod"
+    },
+    {
+      "path": "11-troubleshoot-cluster"
+    },
+    {
+      "path": "12-storage-pv-pvc"
+    },
+    {
+      "path": "13-helm-install-upgrade"
+    },
+    {
+      "path": "14-kustomize-overlays"
+    },
+    {
+      "path": "15-gateway-api"
+    },
+    {
+      "path": "16-hpa"
+    },
+    {
+      "path": "17-kubectl-debug"
+    },
+    {
+      "path": "18-cri-dockerd-setup"
+    },
+    {
+      "path": "19-ingress-classic"
+    },
+    {
+      "path": "20-pod-security-standards"
+    },
+    {
+      "path": "21-jobs-cronjobs"
+    },
+    {
+      "path": "22-priorityclass"
+    },
+    {
+      "path": "23-resource-requests-tuning"
+    },
+    {
+      "path": "24-priorityclass-patch"
+    },
+    {
+      "path": "25-storage-waitforfirstconsumer"
+    },
+    {
+      "path": "26-cri-dockerd-setup"
+    },
+    {
+      "path": "27-cni-tigera-install"
+    },
+    {
+      "path": "28-network-policy-complex"
+    },
+    {
+      "path": "29-troubleshoot-etcd-endpoint"
+    },
+    {
+      "path": "30-tls-configuration-update"
+    },
+    {
+      "path": "31-argocd-gitops-setup"
+    }
+  ]
+}

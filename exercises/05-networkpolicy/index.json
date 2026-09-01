@@ -1,0 +1,23 @@
+{
+  "title": "05 — NetworkPolicy Basics",
+  "description": "Single-namespace ingress control with a pod selector, plus the DNS egress rule everyone forgets.",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh"
+    },
+    "steps": [
+      {
+        "title": "Write the policy",
+        "text": "step1.md",
+        "verify": "step1-verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  },
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node"
+  }
+}

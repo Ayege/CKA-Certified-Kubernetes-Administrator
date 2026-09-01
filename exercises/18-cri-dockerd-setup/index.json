@@ -1,0 +1,28 @@
+{
+  "title": "18 — Container Runtime Prerequisites",
+  "description": "Kernel modules, sysctl networking, and inspecting the CRI endpoint the kubelet actually uses.",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh"
+    },
+    "steps": [
+      {
+        "title": "Prepare node01",
+        "text": "step1.md",
+        "verify": "step1-verify.sh"
+      },
+      {
+        "title": "Inspect the CRI endpoint",
+        "text": "step2.md",
+        "verify": "step2-verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  },
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  }
+}

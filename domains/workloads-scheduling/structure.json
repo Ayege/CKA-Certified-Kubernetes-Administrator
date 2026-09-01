@@ -1,0 +1,45 @@
+{
+  "title": "Workloads & Scheduling (15%)",
+  "description": "Pods, deployments, rollouts, autoscaling, priority and resource sizing.",
+  "items": [
+    {
+      "path": "../../exercises/01-pod-basics"
+    },
+    {
+      "path": "../../exercises/02-multi-container-pod"
+    },
+    {
+      "path": "../../exercises/03-configmap-secret"
+    },
+    {
+      "path": "../../exercises/06-deployment-rollout"
+    },
+    {
+      "path": "../../exercises/07-statefulset"
+    },
+    {
+      "path": "../../exercises/13-helm-install-upgrade"
+    },
+    {
+      "path": "../../exercises/14-kustomize-overlays"
+    },
+    {
+      "path": "../../exercises/16-hpa"
+    },
+    {
+      "path": "../../exercises/21-jobs-cronjobs"
+    },
+    {
+      "path": "../../exercises/22-priorityclass"
+    },
+    {
+      "path": "../../exercises/23-resource-requests-tuning"
+    },
+    {
+      "path": "../../exercises/24-priorityclass-patch"
+    },
+    {
+      "path": "../../exercises/30-tls-configuration-update"
+    }
+  ]
+}

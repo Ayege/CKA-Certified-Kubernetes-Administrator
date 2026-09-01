@@ -1,0 +1,23 @@
+{
+  "title": "11 — Troubleshoot Cluster (Node NotReady)",
+  "description": "A worker has gone NotReady and restarting the kubelet does not fix it. Find the real cause.",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh"
+    },
+    "steps": [
+      {
+        "title": "Get node01 back to Ready",
+        "text": "step1.md",
+        "verify": "step1-verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  },
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  }
+}
