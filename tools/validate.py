@@ -34,6 +34,13 @@ for index in sorted(ROOT.rglob("index.json")):
     blocks += [(f"step{i}", s) for i, s in enumerate(details.get("steps", []), 1)]
     if not details.get("steps"):
         errors.append(f"{rel}: no steps defined")
+    intro = details.get("intro", {})
+    if intro.get("background") and intro.get("foreground") != "foreground.sh":
+        errors.append(f"{rel}: intro has a background script but no foreground.sh to wait for it "
+                      "(the learner gets a terminal before setup finishes) — run tools/sync.py")
+    bgp = d / intro.get("background", "")
+    if intro.get("background") and bgp.is_file() and "/tmp/scenario-ready" not in bgp.read_text():
+        errors.append(f"{rel}: background.sh never writes /tmp/scenario-ready — run tools/sync.py")
 
     for name, block in blocks:
         for field in ("text", "background", "foreground", "verify"):
@@ -66,9 +73,24 @@ for structure in sorted(ROOT.rglob("structure.json")):
         errors.append(f"{rel}: invalid JSON: {e}")
         continue
     for item in cfg.get("items", []):
+        if ".." in pathlib.PurePosixPath(item["path"]).parts:
+            errors.append(f"{rel}: item path '{item['path']}' leaves the course directory; "
+                          "Killercoda will not build it — run tools/sync.py")
+            continue
         target = (structure.parent / item["path"]).resolve()
         if not target.is_dir():
             errors.append(f"{rel}: item path '{item['path']}' does not exist")
+
+# domain copies must match their exercise exactly
+import filecmp
+for dom_struct in sorted((ROOT / "domains").glob("*/structure.json")):
+    for item in json.loads(dom_struct.read_text()).get("items", []):
+        copy, src = dom_struct.parent / item["path"], ROOT / "exercises" / pathlib.Path(item["path"]).name
+        if not (copy.is_dir() and src.is_dir()):
+            continue
+        cmp = filecmp.dircmp(src, copy)
+        if cmp.left_only or cmp.right_only or cmp.diff_files:
+            errors.append(f"{copy.relative_to(ROOT)}: out of sync with exercises/{src.name} — run tools/sync.py")
 
 print(f"Checked {count} scenarios.")
 if errors:

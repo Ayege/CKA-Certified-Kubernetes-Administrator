@@ -1,0 +1,24 @@
+{
+  "title": "14 — Kustomize Overlays",
+  "description": "Build a base and a staging overlay, then apply it with kubectl apply -k.",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "Build base and overlay",
+        "text": "step1.md",
+        "verify": "step1-verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  },
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node"
+  }
+}

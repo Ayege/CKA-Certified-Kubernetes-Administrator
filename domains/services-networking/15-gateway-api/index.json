@@ -1,0 +1,24 @@
+{
+  "title": "15 — Gateway API",
+  "description": "Gateway, GatewayClass and HTTPRoute — the model replacing Ingress.",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "Gateway and HTTPRoute",
+        "text": "step1.md",
+        "verify": "step1-verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  },
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node"
+  }
+}

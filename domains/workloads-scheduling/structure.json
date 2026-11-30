@@ -3,43 +3,43 @@
   "description": "Pods, deployments, rollouts, autoscaling, priority and resource sizing.",
   "items": [
     {
-      "path": "../../exercises/01-pod-basics"
+      "path": "01-pod-basics"
     },
     {
-      "path": "../../exercises/02-multi-container-pod"
+      "path": "02-multi-container-pod"
     },
     {
-      "path": "../../exercises/03-configmap-secret"
+      "path": "03-configmap-secret"
     },
     {
-      "path": "../../exercises/06-deployment-rollout"
+      "path": "06-deployment-rollout"
     },
     {
-      "path": "../../exercises/07-statefulset"
+      "path": "07-statefulset"
     },
     {
-      "path": "../../exercises/13-helm-install-upgrade"
+      "path": "13-helm-install-upgrade"
     },
     {
-      "path": "../../exercises/14-kustomize-overlays"
+      "path": "14-kustomize-overlays"
     },
     {
-      "path": "../../exercises/16-hpa"
+      "path": "16-hpa"
     },
     {
-      "path": "../../exercises/21-jobs-cronjobs"
+      "path": "21-jobs-cronjobs"
     },
     {
-      "path": "../../exercises/22-priorityclass"
+      "path": "22-priorityclass"
     },
     {
-      "path": "../../exercises/23-resource-requests-tuning"
+      "path": "23-resource-requests-tuning"
     },
     {
-      "path": "../../exercises/24-priorityclass-patch"
+      "path": "24-priorityclass-patch"
     },
     {
-      "path": "../../exercises/30-tls-configuration-update"
+      "path": "30-tls-configuration-update"
     }
   ]
 }

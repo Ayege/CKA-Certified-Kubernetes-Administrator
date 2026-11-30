@@ -3,19 +3,19 @@
   "description": "Broken clusters, node failures, debug tooling, security policy.",
   "items": [
     {
-      "path": "../../exercises/08-node-drain-cordon"
+      "path": "08-node-drain-cordon"
     },
     {
-      "path": "../../exercises/11-troubleshoot-cluster"
+      "path": "11-troubleshoot-cluster"
     },
     {
-      "path": "../../exercises/17-kubectl-debug"
+      "path": "17-kubectl-debug"
     },
     {
-      "path": "../../exercises/20-pod-security-standards"
+      "path": "20-pod-security-standards"
     },
     {
-      "path": "../../exercises/29-troubleshoot-etcd-endpoint"
+      "path": "29-troubleshoot-etcd-endpoint"
     }
   ]
 }

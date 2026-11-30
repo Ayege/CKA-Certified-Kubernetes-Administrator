@@ -3,25 +3,25 @@
   "description": "RBAC, kubeadm upgrades, static pods, CNI and runtime setup.",
   "items": [
     {
-      "path": "../../exercises/04-rbac"
+      "path": "04-rbac"
     },
     {
-      "path": "../../exercises/09-kubeadm-upgrade"
+      "path": "09-kubeadm-upgrade"
     },
     {
-      "path": "../../exercises/10-static-pod"
+      "path": "10-static-pod"
     },
     {
-      "path": "../../exercises/18-cri-dockerd-setup"
+      "path": "18-cri-dockerd-setup"
     },
     {
-      "path": "../../exercises/26-cri-dockerd-setup"
+      "path": "26-cri-dockerd-setup"
     },
     {
-      "path": "../../exercises/27-cni-tigera-install"
+      "path": "27-cni-tigera-install"
     },
     {
-      "path": "../../exercises/31-argocd-gitops-setup"
+      "path": "31-argocd-gitops-setup"
     }
   ]
 }

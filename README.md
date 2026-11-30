@@ -17,6 +17,7 @@ cluster state, not a self-assessment.
 Before every push:
 
 ```bash
+python3 tools/sync.py      # regenerate shared prelude, foreground.sh, and domain copies
 python3 tools/validate.py
 ```
 
@@ -96,10 +97,10 @@ _template/           # scaffold for new scenarios
 tools/               # validate.py, new-scenario.sh
 ```
 
-`domains/*/structure.json` references scenarios by relative path (`../../exercises/04-rbac`), so
-each exercise exists once on disk and appears in two courses. If Killercoda ever objects to the
-nested grouping, delete `domains/` and its entry in the top-level `structure.json` — nothing else
-depends on it.
+Killercoda only builds scenarios that live inside the course directory, so `domains/<domain>/` holds
+**generated copies** of the exercises listed in its `structure.json`. Never edit a copy: edit
+`exercises/<name>/` and run `tools/sync.py`, which rebuilds every copy. `validate.py` fails if a copy
+has drifted or a `structure.json` path contains `..`.
 
 ## Anatomy of a scenario
 
@@ -108,6 +109,7 @@ depends on it.
 ├── index.json          # title, steps, which script runs when, backend image
 ├── intro.md            # shown before the terminal is handed over
 ├── background.sh       # runs async on host01; seeds or sabotages the cluster
+├── foreground.sh       # runs in the terminal; blocks until background.sh is done
 ├── step1.md            # task, with <details> hint and solution
 ├── step1-verify.sh     # runs on Check. exit 0 = pass
 └── finish.md           # what to carry into the exam
@@ -115,8 +117,18 @@ depends on it.
 
 Rules learned the hard way:
 
-- `background.sh` on a Kubernetes image **must** wait for the API server. The container starts
-  before the cluster is up. Every background script here loops on `kubectl get nodes` first.
+- `background.sh` runs **asynchronously**, so without a foreground script the learner gets a
+  terminal before any namespace, pod or install exists. Every scenario's `intro` therefore also runs
+  `foreground.sh`, which blocks until `/tmp/scenario-ready` appears. The shared prelude writes that
+  marker from an `EXIT` trap, so it appears even if setup fails; failures are listed in
+  `/tmp/scenario-failed` and shown in the terminal. The full trace is in `/var/log/scenario-setup.log`.
+- The shared prelude at the top of every `background.sh` comes from `tools/lib/prelude.sh`.
+  Edit it there and run `tools/sync.py`. It provides `wait_for_cluster`, `wait_node`, `wait_pods`,
+  `wait_deploy`, `retry` and `fail`. Wait for everything you create, and wrap network calls in
+  `retry`, so "ready" really means ready.
+- Don't ship scripts as Killercoda `assets`. Write them from `background.sh` with a heredoc, as the
+  mock exams do for `/opt/break.sh`. That keeps everything in one place and removes a delivery
+  mechanism that can fail silently.
 - Verify scripts run as root on `host01`. Set `KUBECONFIG=/root/.kube/config` explicitly.
 - Anything a verify script needs to know about the original state must be stashed during setup
   (see `/opt/.scenario/` in 29, `/opt/.start-version` in 09). You cannot recover it afterwards.
