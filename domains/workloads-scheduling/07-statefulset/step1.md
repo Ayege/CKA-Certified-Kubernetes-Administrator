@@ -11,7 +11,6 @@ Watch them come up: `mysql-0`, then `mysql-1`, then `mysql-2`. Never in parallel
 <details><summary>Solution</summary>
 
 ```plain
-k create ns exercise-07
 cat <<'EOF' | k apply -f -
 apiVersion: v1
 kind: Service

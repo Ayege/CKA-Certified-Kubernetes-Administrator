@@ -23,7 +23,6 @@ Resources go under `spec.containers[0].resources`.
 <details><summary>Solution</summary>
 
 ```plain
-k create ns exercise-01
 cat <<'EOF' | k apply -f -
 apiVersion: v1
 kind: Pod

@@ -62,3 +62,6 @@ ensure_tools
 wait_for_cluster
 install_aliases
 untaint_cp
+kubectl create ns exercise-20 >/dev/null 2>&1
+kubectl create ns exercise-20-baseline >/dev/null 2>&1
+kubectl create ns exercise-20-audit >/dev/null 2>&1

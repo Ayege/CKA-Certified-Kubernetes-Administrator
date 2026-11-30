@@ -63,3 +63,4 @@ wait_for_cluster
 install_aliases
 untaint_cp
 mkdir -p /data/exercise-12
+kubectl create ns exercise-12 >/dev/null 2>&1

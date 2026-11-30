@@ -19,7 +19,6 @@ and your sidecar crash-loops.
 <details><summary>Solution</summary>
 
 ```plain
-k create ns exercise-02
 cat <<'EOF' | k apply -f -
 apiVersion: v1
 kind: Pod

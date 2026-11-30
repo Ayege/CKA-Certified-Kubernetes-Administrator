@@ -61,4 +61,4 @@ untaint_cp() { kubectl taint nodes --all node-role.kubernetes.io/control-plane- 
 ensure_tools
 wait_for_cluster
 install_aliases
-
+kubectl create ns exercise-03 >/dev/null 2>&1

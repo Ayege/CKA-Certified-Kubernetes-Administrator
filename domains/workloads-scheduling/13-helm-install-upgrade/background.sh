@@ -68,3 +68,4 @@ install_helm() {
 command -v helm >/dev/null 2>&1 || retry 5 install_helm
 retry 5 helm repo add bitnami https://charts.bitnami.com/bitnami --force-update
 retry 5 helm repo update
+kubectl create ns exercise-13 >/dev/null 2>&1

@@ -11,7 +11,6 @@ Confirm `dev-sa` can list pods in `exercise-04` but not in `default`.
 <details><summary>Solution</summary>
 
 ```plain
-k create ns exercise-04
 k create sa dev-sa -n exercise-04
 cat <<'EOF' | k apply -f -
 apiVersion: rbac.authorization.k8s.io/v1

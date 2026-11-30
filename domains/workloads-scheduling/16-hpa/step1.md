@@ -17,7 +17,6 @@ Confirm with `k get hpa load-app -o yaml`.
 <details><summary>Solution</summary>
 
 ```plain
-k create ns exercise-16
 cat <<'EOF' | k apply -f -
 apiVersion: apps/v1
 kind: Deployment

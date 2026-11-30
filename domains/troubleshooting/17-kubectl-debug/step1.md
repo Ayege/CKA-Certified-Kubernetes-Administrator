@@ -16,7 +16,6 @@ The container in a pod created by `k run broken-app --image=nginx:1.27` is named
 <details><summary>Solution</summary>
 
 ```plain
-k create ns exercise-17
 k -n exercise-17 run broken-app --image=nginx:1.27
 k -n exercise-17 wait --for=condition=Ready pod/broken-app --timeout=90s
 k -n exercise-17 debug -it broken-app --image=busybox:1.36 --target=broken-app -- sh

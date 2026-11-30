@@ -63,3 +63,4 @@ wait_for_cluster
 install_aliases
 untaint_cp
 mkdir -p /root/kustomize-lab
+kubectl create ns exercise-14 >/dev/null 2>&1

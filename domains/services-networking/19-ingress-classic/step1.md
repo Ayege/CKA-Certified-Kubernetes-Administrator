@@ -23,7 +23,6 @@ For the service on 8080 pointing at a container on 80:
 <details><summary>Solution</summary>
 
 ```plain
-k create ns exercise-19
 k -n exercise-19 create deployment web-app --image=nginx:1.28 --replicas=2
 k -n exercise-19 create deployment api-app --image=nginx:1.28 --replicas=2
 k -n exercise-19 expose deployment web-app --name=web-service --port=80

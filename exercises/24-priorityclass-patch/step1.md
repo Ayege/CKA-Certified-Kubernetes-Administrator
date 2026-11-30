@@ -25,7 +25,6 @@ k -n exercise-24 get pods -o custom-columns=NAME:.metadata.name,PRIO:.spec.prior
 <details><summary>Solution</summary>
 
 ```plain
-k create ns exercise-24
 cat <<'EOF' | k apply -f -
 apiVersion: scheduling.k8s.io/v1
 kind: PriorityClass

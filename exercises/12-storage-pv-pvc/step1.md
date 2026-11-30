@@ -2,14 +2,13 @@
 
 1. PV `my-pv` — 1Gi, `ReadWriteOnce`, storageClass `manual`, `hostPath: /data/exercise-12`,
    reclaim policy **Retain**
-2. Namespace `exercise-12`, PVC `my-pvc` — requests 500Mi, `ReadWriteOnce`, storageClass `manual`
+2. In namespace `exercise-12`, PVC `my-pvc` — requests 500Mi, `ReadWriteOnce`, storageClass `manual`
 3. Pod `storage-consumer` in `exercise-12` mounting `my-pvc` at `/data`
 4. Write a file into the volume from inside the pod
 
 <details><summary>Solution</summary>
 
 ```plain
-k create ns exercise-12
 cat <<'EOF' | k apply -f -
 apiVersion: v1
 kind: PersistentVolume

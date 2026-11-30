@@ -11,7 +11,7 @@ overlays/staging/
   kustomization.yaml   # namespace exercise-14, replicas 3, common label env=staging
 ```
 
-Then create namespace `exercise-14` and apply the staging overlay with `kubectl apply -k`.
+Then apply the staging overlay (namespace `exercise-14` already exists) with `kubectl apply -k`.
 
 The result: 3 pods in `exercise-14`, all labelled `env=staging`.
 
@@ -73,7 +73,6 @@ labels:
   includeSelectors: true
 EOF
 
-k create ns exercise-14
 k kustomize overlays/staging
 k apply -k overlays/staging
 ```{{exec}}

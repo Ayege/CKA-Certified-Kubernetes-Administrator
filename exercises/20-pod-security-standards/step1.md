@@ -14,9 +14,6 @@
 <details><summary>Solution</summary>
 
 ```plain
-k create ns exercise-20
-k create ns exercise-20-baseline
-k create ns exercise-20-audit
 k label ns exercise-20          pod-security.kubernetes.io/enforce=restricted
 k label ns exercise-20-baseline pod-security.kubernetes.io/enforce=baseline
 k label ns exercise-20-audit    pod-security.kubernetes.io/audit=restricted

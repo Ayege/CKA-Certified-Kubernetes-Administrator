@@ -20,7 +20,6 @@ In namespace `exercise-15`:
 <details><summary>Solution</summary>
 
 ```plain
-k create ns exercise-15
 k -n exercise-15 create deployment web --image=nginx:1.28 --replicas=2
 k -n exercise-15 expose deployment web --name=web-svc --port=80
 
