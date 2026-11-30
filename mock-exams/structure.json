@@ -1,12 +1,18 @@
 {
   "title": "CKA Mock Exams — Timed & Scored",
-  "description": "Two timed exams graded like the real CKA: partial credit, skip and return, results at submit. Take them in the last two weeks.",
+  "description": "Timed exams graded like the real CKA: partial credit, skip and return, results at submit. Two short CKA mocks, a CKAD-style one, and a full-length 17-question CKA one. Take them in the last two weeks.",
   "items": [
     {
       "path": "mock-exam-01"
     },
     {
       "path": "mock-exam-02"
+    },
+    {
+      "path": "mock-exam-03"
+    },
+    {
+      "path": "mock-exam-04"
     }
   ]
 }

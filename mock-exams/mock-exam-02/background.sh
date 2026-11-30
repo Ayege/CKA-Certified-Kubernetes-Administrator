@@ -268,7 +268,7 @@ case "$1" in
         fi
       fi
       TOTAL=$((TOTAL + s)); MAXT=$((MAXT + m))
-      OUT+=$(printf '\nQ%s  %-40s %2s / %-2s  (%s)' "$n" "${!title_var}" "$s" "$m" "$src")$'\n'
+      OUT+=$(printf '\nQ%-3s %-40s %2s / %-2s  (%s)' "$n" "${!title_var}" "$s" "$m" "$src")$'\n'
       OUT+="$(cat "$DIR/results/q$n.detail")"$'\n'
     done
     PCT=$(( MAXT > 0 ? TOTAL * 100 / MAXT : 0 ))

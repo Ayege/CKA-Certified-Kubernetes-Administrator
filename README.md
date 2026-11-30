@@ -1,8 +1,8 @@
 # CKA Practice Labs on Killercoda
 
 Hands-on, auto-graded practice for the **Certified Kubernetes Administrator (CKA)** exam:
-31 exercises covering every curriculum domain, plus two timed mock exams scored the way the real
-exam is.
+31 exercises covering every curriculum domain, plus four timed mock exams (three CKA, including a
+full-length one, and one CKAD-style) scored the way the real exams are.
 
 **Start here:** [Exercises](https://killercoda.com/ayege/course/exercises) ·
 [Mock exams](https://killercoda.com/ayege/course/mock-exams) ·
@@ -67,8 +67,8 @@ Aliases are preinstalled: `k`, `kn <namespace>`, `$do` (`--dry-run=client -o yam
 Curriculum weights: Troubleshooting 30% · Cluster Architecture 25% · Networking 20% ·
 Workloads & Scheduling 15% · Storage 10%.
 
-**Pre-broken labs** (11, 23, 29, and Q5 of both mocks) start with something already wrong. In 29
-and Mock 01, `kubectl` itself doesn't work until you fix it. That's deliberate: it's the only way to
+**Pre-broken labs** (11, 23, 29, Q5 of Mocks 01 and 02, and Q17 of Mock 04) start with something
+already wrong. In 29, Mock 01 and Mock 04, `kubectl` itself doesn't work until you fix it. That's deliberate: it's the only way to
 practise dropping to `crictl`, `journalctl` and static-pod manifests.
 
 **Labs that download things** (07, 13, 15, 16, 19, 26, 27, 31) take longer to set up. If a download
@@ -92,6 +92,8 @@ fails, the terminal says so when setup finishes.
 |---|---|---|---|
 | [Mock Exam 01](mock-exams/mock-exam-01) | 35 min | 40 | RBAC, scheduling, NetworkPolicy, storage, control-plane repair |
 | [Mock Exam 02](mock-exams/mock-exam-02) | 40 min | 40 | Config injection, rollouts, Pod Security, node maintenance, kubelet repair |
+| [Mock Exam 03 — CKAD-style](mock-exams/mock-exam-03) | 120 min | 100 | 16 app-focused tasks: Secrets, CronJobs, RBAC, Podman builds, canary, probes, security context, Services, Ingress, quotas |
+| [Mock Exam 04 — full length](mock-exams/mock-exam-04) | 120 min | 100 | 17 tasks across the 2025 curriculum: Helm, Gateway API, CRDs, sidecars, HPA, PriorityClass, cri-dockerd, StorageClass, TLS, `kubectl patch`, etcd-endpoint repair |
 
 The mocks are graded like the CKA, not like the exercises:
 
@@ -100,7 +102,9 @@ The mocks are graded like the CKA, not like the exercises:
   so you can skip and come back. The final **Submit** step (or `exam-submit`) grades everything
   against the final cluster state. Your report goes to `/opt/.exam/report.txt`, with a 66% pass mark.
 - **Shared-cluster safety net.** The real exam gives each question its own cluster. Here, if the API
-  server is still down at submit, Q1–Q4 keep the score from their last Check.
+  server is still down at submit, the other questions keep the score from their last Check. Mock 03
+  gives every question its own namespace (`q1`–`q16`). Mock 04 reseeds its 17 questions so they
+  don't collide, but a few deliberately interact (Q1's PVC and Q13's default StorageClass).
 - **Worked solutions** with explanations and docs links are on each exam's final page.
 - Run `remaining` in the terminal for the clock.
 
@@ -120,10 +124,10 @@ exercises/            31 lab scenarios (Killercoda course "exercises")
     stepN.md          task / checker / hint / solution
     stepN-verify.sh   runs on Check; exit 0 = pass
     finish.md         takeaways + docs
-mock-exams/           2 timed exams (Killercoda course "mock-exams")
+mock-exams/           4 timed exams (Killercoda course "mock-exams")
   mock-exam-NN/
     grader.sh         the scoring rubric (embedded into background.sh by sync)
-    stepN-verify.sh   records the answer silently; step6 = submit
+    stepN-verify.sh   records the answer silently; the last step = submit
 tools/
   sync.py             regenerates prelude, foreground.sh and embedded graders
   validate.py         pre-push checks
@@ -226,4 +230,9 @@ Each question's points must add up to its weight. `sync.py` embeds the rubric pl
 
 Exercise topics adapted from
 [theplatformlab/CKA-Certified-Kubernetes-Administrator](https://github.com/theplatformlab/CKA-Certified-Kubernetes-Administrator).
-Check its licence before redistributing that content. Scenario code: MIT.
+Mock Exam 03's questions are adapted from
+[aravind4799/CKAD-Practice-Questions](https://github.com/aravind4799/CKAD-Practice-Questions), which
+publishes no licence. Mock Exam 04's questions are adapted from
+[markdjones82/CKA-PREP-2025-v2](https://github.com/markdjones82/CKA-PREP-2025-v2/tree/custom-main),
+which also publishes no licence. Check all sources' terms before redistributing that content.
+Scenario code: MIT.

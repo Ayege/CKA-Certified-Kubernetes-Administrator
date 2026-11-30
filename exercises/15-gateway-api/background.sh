@@ -66,7 +66,7 @@ retry 10 kubectl apply -f https://github.com/kubernetes-sigs/gateway-api/release
 kubectl wait --for=condition=Established --timeout=120s \
   crd/gatewayclasses.gateway.networking.k8s.io crd/gateways.gateway.networking.k8s.io crd/httproutes.gateway.networking.k8s.io \
   || fail "Gateway API CRDs not established"
-cat <<'EOF' | retry 5 kubectl apply -f -
+cat > /tmp/gatewayclass.yaml <<'EOF'
 apiVersion: gateway.networking.k8s.io/v1
 kind: GatewayClass
 metadata:
@@ -74,4 +74,5 @@ metadata:
 spec:
   controllerName: example.net/gateway-controller
 EOF
+retry 5 kubectl apply -f /tmp/gatewayclass.yaml
 kubectl create ns exercise-15 >/dev/null 2>&1

@@ -1,0 +1,109 @@
+{
+  "title": "Mock Exam 04 — Full-Length, Timed, Scored",
+  "description": "Seventeen tasks, 120 minutes, 100 points. Full-length CKA simulation adapted from the CKA-PREP-2025 question set.",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "Q1 — Storage: reuse a retained PV (6 pts)",
+        "text": "step1.md",
+        "verify": "step1-verify.sh"
+      },
+      {
+        "title": "Q2 — Helm: template Argo CD (5 pts)",
+        "text": "step2.md",
+        "verify": "step2-verify.sh"
+      },
+      {
+        "title": "Q3 — Sidecar container (5 pts)",
+        "text": "step3.md",
+        "verify": "step3-verify.sh"
+      },
+      {
+        "title": "Q4 — Resource allocation (6 pts)",
+        "text": "step4.md",
+        "verify": "step4-verify.sh"
+      },
+      {
+        "title": "Q5 — HorizontalPodAutoscaler (6 pts)",
+        "text": "step5.md",
+        "verify": "step5-verify.sh"
+      },
+      {
+        "title": "Q6 — CRDs & kubectl explain (4 pts)",
+        "text": "step6.md",
+        "verify": "step6-verify.sh"
+      },
+      {
+        "title": "Q7 — PriorityClass (5 pts)",
+        "text": "step7.md",
+        "verify": "step7-verify.sh"
+      },
+      {
+        "title": "Q8 — cri-dockerd & sysctls (8 pts)",
+        "text": "step8.md",
+        "verify": "step8-verify.sh"
+      },
+      {
+        "title": "Q9 — Taints & tolerations (5 pts)",
+        "text": "step9.md",
+        "verify": "step9-verify.sh"
+      },
+      {
+        "title": "Q10 — Ingress to Gateway API (7 pts)",
+        "text": "step10.md",
+        "verify": "step10-verify.sh"
+      },
+      {
+        "title": "Q11 — NodePort + Ingress (6 pts)",
+        "text": "step11.md",
+        "verify": "step11-verify.sh"
+      },
+      {
+        "title": "Q12 — Pick the NetworkPolicy (4 pts)",
+        "text": "step12.md",
+        "verify": "step12-verify.sh"
+      },
+      {
+        "title": "Q13 — Default StorageClass (5 pts)",
+        "text": "step13.md",
+        "verify": "step13-verify.sh"
+      },
+      {
+        "title": "Q14 — NodePort Service (6 pts)",
+        "text": "step14.md",
+        "verify": "step14-verify.sh"
+      },
+      {
+        "title": "Q15 — TLS 1.3 only (7 pts)",
+        "text": "step15.md",
+        "verify": "step15-verify.sh"
+      },
+      {
+        "title": "Q16 — kubectl patch (5 pts)",
+        "text": "step16.md",
+        "verify": "step16-verify.sh"
+      },
+      {
+        "title": "Q17 — Troubleshooting (10 pts)",
+        "text": "step17.md",
+        "verify": "step17-verify.sh"
+      },
+      {
+        "title": "Submit — score report",
+        "text": "step18.md",
+        "verify": "step18-verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  },
+  "backend": {
+    "imageid": "kubernetes-kubeadm-2nodes"
+  }
+}

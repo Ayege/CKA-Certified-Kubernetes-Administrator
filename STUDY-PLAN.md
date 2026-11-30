@@ -61,6 +61,7 @@ Scoring under 27 on Friday is useful information three weeks out, not a problem.
 | Tue | 26, 27, 31 — the advanced trio. Expect retries; that is the point. | 2.5 |
 | Wed | 30 plus every scenario you have not scored full marks on, timed. | 2 |
 | Thu | **Mock Exam 02.** You should clear 30+. | 1 |
+| Thu/Fri | **Mock Exam 04**, the full two-hour, 17-question sitting. Treat it as the dress rehearsal. | 2 |
 | Fri | Light. Re-read your own notes from each `finish.md`. Confirm booking, ID, room. | 0.5 |
 | Sat | **Exam day.** | |
 

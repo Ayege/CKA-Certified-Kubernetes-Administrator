@@ -1,0 +1,104 @@
+{
+  "title": "Mock Exam 03 — CKAD-style, Timed & Scored",
+  "description": "Sixteen application-focused tasks in 120 minutes, scored out of 100 like the real CKAD.",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh",
+      "foreground": "foreground.sh"
+    },
+    "steps": [
+      {
+        "title": "Q1 — Secret from hard-coded variables (8 pts)",
+        "text": "step1.md",
+        "verify": "step1-verify.sh"
+      },
+      {
+        "title": "Q2 — CronJob with schedule and history limits (6 pts)",
+        "text": "step2.md",
+        "verify": "step2-verify.sh"
+      },
+      {
+        "title": "Q3 — ServiceAccount, Role and RoleBinding from a log error (9 pts)",
+        "text": "step3.md",
+        "verify": "step3-verify.sh"
+      },
+      {
+        "title": "Q4 — Fix a pod with the wrong ServiceAccount (5 pts)",
+        "text": "step4.md",
+        "verify": "step4-verify.sh"
+      },
+      {
+        "title": "Q5 — Build an image with Podman and save it as a tarball (7 pts)",
+        "text": "step5.md",
+        "verify": "step5-verify.sh"
+      },
+      {
+        "title": "Q6 — Canary deployment with a manual traffic split (8 pts)",
+        "text": "step6.md",
+        "verify": "step6-verify.sh"
+      },
+      {
+        "title": "Q7 — Fix NetworkPolicy traffic by relabelling pods (6 pts)",
+        "text": "step7.md",
+        "verify": "step7-verify.sh"
+      },
+      {
+        "title": "Q8 — Fix a broken Deployment manifest (6 pts)",
+        "text": "step8.md",
+        "verify": "step8-verify.sh"
+      },
+      {
+        "title": "Q9 — Rolling update and rollback (5 pts)",
+        "text": "step9.md",
+        "verify": "step9-verify.sh"
+      },
+      {
+        "title": "Q10 — Add a readiness probe (7 pts)",
+        "text": "step10.md",
+        "verify": "step10-verify.sh"
+      },
+      {
+        "title": "Q11 — Pod and container security context (5 pts)",
+        "text": "step11.md",
+        "verify": "step11-verify.sh"
+      },
+      {
+        "title": "Q12 — Fix a Service selector (4 pts)",
+        "text": "step12.md",
+        "verify": "step12-verify.sh"
+      },
+      {
+        "title": "Q13 — Create a NodePort Service (5 pts)",
+        "text": "step13.md",
+        "verify": "step13-verify.sh"
+      },
+      {
+        "title": "Q14 — Create an Ingress (7 pts)",
+        "text": "step14.md",
+        "verify": "step14-verify.sh"
+      },
+      {
+        "title": "Q15 — Fix an Ingress pathType (5 pts)",
+        "text": "step15.md",
+        "verify": "step15-verify.sh"
+      },
+      {
+        "title": "Q16 — Requests and limits under a ResourceQuota (7 pts)",
+        "text": "step16.md",
+        "verify": "step16-verify.sh"
+      },
+      {
+        "title": "Submit — score report",
+        "text": "step17.md",
+        "verify": "step17-verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    }
+  },
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node"
+  }
+}
