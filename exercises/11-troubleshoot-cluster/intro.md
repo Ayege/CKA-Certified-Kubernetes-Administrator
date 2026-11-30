@@ -1,13 +1,19 @@
 ## 11 — Troubleshoot Cluster
 
-**Wait about 60 seconds**, then run `k get nodes`. Begin when `node01` shows `NotReady`.
+This cluster arrives **broken**. It has two nodes: `controlplane` (where your terminal starts) and
+`node01` (reach it with `ssh node01`). One of them is not doing its job.
 
-This one is deliberately unkind: `systemctl restart kubelet` on node01 will succeed. The service
-will report `active (running)`. The node will still be `NotReady`.
+Troubleshooting is the largest domain on the CKA (30%), and node problems are its most common
+form. The skill being tested isn't knowing the answer in advance. It's following a diagnostic
+order that leads you to the cause quickly: **which node → which condition → why**.
 
-When a restart "works" but the symptom persists, the process started and is failing at its job.
-Read its logs, not its status.
+Be warned: on the broken node, `systemctl restart kubelet` will succeed and the service will
+report `active (running)`, yet the node won't recover. When a restart "works" but the symptom
+persists, the process started and is failing at its job. Read its logs, not its status.
 
-```plain
-ssh node01
-```{{exec}}
+**What you will do**
+
+1. Find the broken node, find the cause, fix it, and leave everything else healthy
+
+The terminal waits until setup finishes breaking things. After that, give the node about 60
+seconds to be reported unhealthy. Start when `k get nodes` shows a node as `NotReady`.

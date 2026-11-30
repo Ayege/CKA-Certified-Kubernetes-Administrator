@@ -32,6 +32,11 @@
         "title": "Q5 — Troubleshooting (10 pts)",
         "text": "step5.md",
         "verify": "step5-verify.sh"
+      },
+      {
+        "title": "Submit — score report",
+        "text": "step6.md",
+        "verify": "step6-verify.sh"
       }
     ],
     "finish": {

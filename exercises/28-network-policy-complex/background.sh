@@ -67,9 +67,9 @@ for ns in frontend backend database; do
   kubectl label ns $ns name=$ns --overwrite >/dev/null 2>&1
 done
 kubectl -n frontend run frontend-web   --image=nginx:1.27 --labels=tier=frontend >/dev/null 2>&1
-kubectl -n backend  run backend-api    --image=nginx:1.27 --labels=tier=backend  >/dev/null 2>&1
+kubectl -n backend  run backend-api    --image=nginxinc/nginx-unprivileged:1.27 --port=8080 --labels=tier=backend  >/dev/null 2>&1
 kubectl -n database run database-redis --image=redis:7    --labels=tier=database >/dev/null 2>&1
 kubectl -n frontend expose pod frontend-web   --port=80   >/dev/null 2>&1
-kubectl -n backend  expose pod backend-api    --port=8080 --target-port=80 >/dev/null 2>&1
+kubectl -n backend  expose pod backend-api    --port=8080 --target-port=8080 >/dev/null 2>&1
 kubectl -n database expose pod database-redis --port=6379 >/dev/null 2>&1
 for ns in frontend backend database; do wait_pods $ns; done

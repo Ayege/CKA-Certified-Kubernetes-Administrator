@@ -1,15 +1,31 @@
 ## Done
 
-The CKA does not ask you to install cri-dockerd from scratch under time pressure. What it does ask
-is where the runtime endpoint is configured and how to inspect it — and now you have changed one,
-which is a much stronger memory than reading about it.
+You switched a live node's container runtime and brought it back. The exam will not ask you to
+install cri-dockerd under time pressure, but it will ask where the runtime is configured and how
+to inspect it.
 
-Files that decide which runtime a node uses:
+**Takeaways**
 
-- `/var/lib/kubelet/kubeadm-flags.env` — `--container-runtime-endpoint`, the actual setting
-- `/etc/crictl.yaml` — what `crictl` talks to, independently of the kubelet
-- `/etc/containerd/config.toml` — containerd's own config, including the `SystemdCgroup` setting
-  that causes so many "node is Ready then NotReady" loops
+- The kubelet talks to a runtime only through a CRI socket. `--container-runtime-endpoint` in
+  `/var/lib/kubelet/kubeadm-flags.env` decides which one.
+- Always `drain` before invasive node work and `uncordon` afterwards. Ready does not mean
+  schedulable.
+- `crictl` is your kubectl when the kubelet or API is unhealthy. `/etc/crictl.yaml` sets its
+  default endpoint, separately from the kubelet's.
+- containerd's own config is `/etc/containerd/config.toml`. Its `SystemdCgroup = true` must match the
+  kubelet's `cgroupDriver: systemd`. A mismatch is the classic "node Ready, then NotReady" loop.
 
-A cgroup driver mismatch between the kubelet and the runtime is the single most common cause of a
-node that will not stabilise. Both must be `systemd`.
+**Fastest exam-time commands**
+
+```plain
+k get nodes -o wide                                   # CONTAINER-RUNTIME column
+grep container-runtime-endpoint /var/lib/kubelet/kubeadm-flags.env
+crictl info | head ; crictl ps -a
+```{{copy}}
+
+**Docs**
+
+- [Container Runtimes](https://kubernetes.io/docs/setup/production-environment/container-runtimes/)
+- [Migrate Docker Engine nodes from dockershim to cri-dockerd](https://kubernetes.io/docs/tasks/administer-cluster/migrating-from-dockershim/migrate-dockershim-dockerd/)
+- [Safely Drain a Node](https://kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/)
+- [Debugging Kubernetes nodes with crictl](https://kubernetes.io/docs/tasks/debug/debug-cluster/crictl/)

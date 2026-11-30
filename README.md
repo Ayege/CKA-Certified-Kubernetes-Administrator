@@ -62,6 +62,21 @@ that is missing or not executable. Killercoda publishes broken scenarios without
 
 Plus `mock-exams/mock-exam-01` (35 min, 40 pts) and `mock-exams/mock-exam-02` (40 min, 40 pts).
 
+### How the mock exams are graded
+
+The mocks grade the way the CKA does, not the way the exercises do:
+
+- **Partial credit.** Each question's points are split across its requirements. The rubric is
+  `mock-exams/<exam>/grader.sh`, and every `check <points> "<requirement>" <command>` line is one
+  line of the score report.
+- **Hidden until submit.** A step's **Check** records the answer silently and always lets you move
+  on, so you can skip and return. The final **Submit** step (or `exam-submit`) re-grades everything
+  against the final cluster state and writes `/opt/.exam/report.txt` with a 66% pass mark.
+- **Shared-cluster safety net.** The real exam gives each question its own cluster. Here, if the
+  API server is down at submit time, Q1–Q4 fall back to the score recorded at their last Check.
+- `tools/sync.py` combines `grader.sh` with `tools/lib/grader-lib.sh` and embeds the result in the
+  exam's `background.sh`, which installs it at `/opt/.exam/grade.sh`. Edit the rubric, then sync.
+
 ### Pre-broken scenarios
 
 11, 23, 29 and both mock exams' Q5 arrive with something already wrong. In 29 and mock 01,

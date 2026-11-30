@@ -1,4 +1,4 @@
-### Q1 — 7 points
+### Q1 — 7 points · Workloads & Scheduling
 
 In namespace `apps`:
 
@@ -8,3 +8,7 @@ In namespace `apps`:
    - has `TIMEOUT` and `RETRIES` as env vars from the ConfigMap
    - has `API_KEY` as an env var from the Secret
    - mounts the whole ConfigMap as files at `/etc/svc`
+
+---
+
+Press **Check** to record your answer, or skip ahead and come back. Nothing is revealed until you submit. Run `remaining` for your clock.

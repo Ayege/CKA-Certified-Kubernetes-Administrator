@@ -22,13 +22,21 @@ done_or_die() {
   if [ "$FAILED" -eq 0 ]; then echo; echo "All checks passed."; exit 0
   else echo; echo "Some checks failed. Fix them and press Check again."; exit 1; fi
 }
-waitfor 30 sh -c 'kubectl -n exercise-12 get pod storage-consumer-2 -o jsonpath="{.status.phase}" | grep -qx Running'
-kubectl -n exercise-12 get pod storage-consumer-2 >/dev/null 2>&1 || need "pod storage-consumer-2 not found"
-ok "second pod exists"
-C=$(kubectl -n exercise-12 exec storage-consumer-2 -- ls /data 2>/dev/null)
-[ -n "$C" ] && ok "data survived the pod replacement" || bad "/data is empty in the new pod — the volume did not carry over"
+# The data must have outlived both pods and the claim: it is still in the PV's hostPath.
+F=$(ls -A /data/exercise-12 2>/dev/null)
+[ -n "$F" ] && ok "data is still on the volume (/data/exercise-12: $(echo $F | tr '\n' ' '))" \
+            || bad "/data/exercise-12 is empty — the file you wrote in step 1 is gone"
+kubectl -n exercise-12 get pod storage-consumer >/dev/null 2>&1 \
+  && bad "pod storage-consumer still exists — delete it first" || ok "original pod deleted"
+kubectl -n exercise-12 get pod storage-consumer-2 >/dev/null 2>&1 \
+  && bad "pod storage-consumer-2 still exists — delete it so the PVC can be released" || ok "second pod deleted"
+waitfor 10 sh -c '! kubectl -n exercise-12 get pvc my-pvc >/dev/null 2>&1'
 if kubectl -n exercise-12 get pvc my-pvc >/dev/null 2>&1; then
-  bad "PVC my-pvc still exists — delete it to finish this step"
+  if [ -n "$(kubectl -n exercise-12 get pvc my-pvc -o jsonpath='{.metadata.deletionTimestamp}')" ]; then
+    bad "PVC my-pvc is Terminating — a pod still uses it (pvc-protection finalizer)"
+  else
+    bad "PVC my-pvc still exists — delete it to finish this step"
+  fi
 else
   ok "PVC deleted"
 fi
