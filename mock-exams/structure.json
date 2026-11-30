@@ -1,6 +1,6 @@
 {
-  "title": "CKA — Mock Exams",
-  "description": "Timed, scored, multi-domain. Run these in the last week.",
+  "title": "CKA Mock Exams — Timed & Scored",
+  "description": "Two timed exams graded like the real CKA: partial credit, skip and return, results at submit. Take them in the last two weeks.",
   "items": [
     {
       "path": "mock-exam-01"

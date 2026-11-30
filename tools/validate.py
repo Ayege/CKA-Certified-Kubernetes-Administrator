@@ -75,22 +75,11 @@ for structure in sorted(ROOT.rglob("structure.json")):
     for item in cfg.get("items", []):
         if ".." in pathlib.PurePosixPath(item["path"]).parts:
             errors.append(f"{rel}: item path '{item['path']}' leaves the course directory; "
-                          "Killercoda will not build it — run tools/sync.py")
+                          "Killercoda will not build it")
             continue
         target = (structure.parent / item["path"]).resolve()
         if not target.is_dir():
             errors.append(f"{rel}: item path '{item['path']}' does not exist")
-
-# domain copies must match their exercise exactly
-import filecmp
-for dom_struct in sorted((ROOT / "domains").glob("*/structure.json")):
-    for item in json.loads(dom_struct.read_text()).get("items", []):
-        copy, src = dom_struct.parent / item["path"], ROOT / "exercises" / pathlib.Path(item["path"]).name
-        if not (copy.is_dir() and src.is_dir()):
-            continue
-        cmp = filecmp.dircmp(src, copy)
-        if cmp.left_only or cmp.right_only or cmp.diff_files:
-            errors.append(f"{copy.relative_to(ROOT)}: out of sync with exercises/{src.name} — run tools/sync.py")
 
 print(f"Checked {count} scenarios.")
 if errors:

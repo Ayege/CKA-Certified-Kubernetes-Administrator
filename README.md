@@ -1,189 +1,229 @@
-# CKA on Killercoda
+# CKA Practice Labs on Killercoda
 
-All **31 exercises** from
-[theplatformlab/CKA-Certified-Kubernetes-Administrator](https://github.com/theplatformlab/CKA-Certified-Kubernetes-Administrator)
-turned into graded, hands-on Killercoda scenarios, plus two timed mock exams.
+Hands-on, auto-graded practice for the **Certified Kubernetes Administrator (CKA)** exam:
+31 exercises covering every curriculum domain, plus two timed mock exams scored the way the real
+exam is.
 
-Every step is machine-checked. You press **Check** and get a per-assertion pass/fail against real
-cluster state, not a self-assessment.
+**Start here:** [Exercises](https://killercoda.com/ayege/course/exercises) ·
+[Mock exams](https://killercoda.com/ayege/course/mock-exams) ·
+[4-week study plan](STUDY-PLAN.md)
 
-## Publishing
+Each lab runs on a real kubeadm cluster in your browser. Nothing to install.
 
-1. Push this repo to GitHub (public).
-2. Sign in at [killercoda.com](https://killercoda.com), open your creator profile, add the repo.
-3. Every push fires a webhook; scenarios update within a minute.
-4. They appear at `https://killercoda.com/<your-username>/course/exercises/<scenario-dir>`.
+---
 
-Before every push:
+## How a lab works
+
+1. **Setup runs first.** The terminal shows "Setting up your scenario…" until the namespaces,
+   workloads and any broken components are in place, usually 1–4 minutes.
+2. **Read the task.** Every step has the same layout:
+   - **Task**: exact names, images, namespaces and values
+   - **What the checker verifies**: collapsed, so you can see what's graded without spoilers
+   - **Hint**: where to start, plus a link to the kubernetes.io page you'd use in the exam
+   - **Solution**: the commands, then *why this works*, *common mistakes* and *check it yourself*
+3. **Press Check.** The step is graded against live cluster state, one PASS/FAIL line per
+   requirement. Checks also catch over-granting, so `verbs: ["*"]` doesn't pass an RBAC task.
+4. **Finish page.** Key takeaways, the fastest exam-time commands, and the docs to bookmark.
+
+Aliases are preinstalled: `k`, `kn <namespace>`, `$do` (`--dry-run=client -o yaml`) and `$now`
+(`--force --grace-period=0`).
+
+## Exercises
+
+| # | Exercise | CKA domain | Steps | Nodes | Notes |
+|---|---|---|---|---|---|
+| 01 | [Pod Basics](exercises/01-pod-basics) | Workloads | 2 | 1 |  |
+| 02 | [Multi-Container Pod (Native Sidecar)](exercises/02-multi-container-pod) | Workloads | 1 | 1 | native sidecar (`restartPolicy: Always`) |
+| 03 | [ConfigMap & Secret](exercises/03-configmap-secret) | Workloads | 2 | 1 |  |
+| 04 | [RBAC](exercises/04-rbac) | Cluster Arch | 3 | 1 | includes the `deployments/scale` subresource trap |
+| 05 | [NetworkPolicy Basics](exercises/05-networkpolicy) | Networking | 1 | 1 | spec-graded |
+| 06 | [Deployment Rollout & Rollback](exercises/06-deployment-rollout) | Workloads | 2 | 1 |  |
+| 07 | [StatefulSet](exercises/07-statefulset) | Workloads | 2 | 1 | installs local-path provisioner |
+| 08 | [Node Drain & Cordon](exercises/08-node-drain-cordon) | Troubleshooting | 2 | 2 |  |
+| 09 | [kubeadm Upgrade](exercises/09-kubeadm-upgrade) | Cluster Arch | 2 | 2 | **advanced** — needs apt access |
+| 10 | [Static Pod](exercises/10-static-pod) | Cluster Arch | 2 | 2 |  |
+| 11 | [Troubleshoot Cluster (Node NotReady)](exercises/11-troubleshoot-cluster) | Troubleshooting | 1 | 2 | **pre-broken** |
+| 12 | [Storage: PV & PVC](exercises/12-storage-pv-pvc) | Storage | 2 | 1 |  |
+| 13 | [Helm Install & Upgrade](exercises/13-helm-install-upgrade) | Workloads | 2 | 1 | needs internet |
+| 14 | [Kustomize Overlays](exercises/14-kustomize-overlays) | Workloads | 1 | 1 |  |
+| 15 | [Gateway API](exercises/15-gateway-api) | Networking | 1 | 1 | CRDs installed; no controller (see intro) |
+| 16 | [Horizontal Pod Autoscaler](exercises/16-hpa) | Workloads | 2 | 1 | installs metrics-server |
+| 17 | [kubectl debug](exercises/17-kubectl-debug) | Troubleshooting | 2 | 1 | ephemeral containers + node debug |
+| 18 | [Container Runtime Prerequisites](exercises/18-cri-dockerd-setup) | Cluster Arch | 2 | 2 | runtime prerequisites and CRI inspection |
+| 19 | [Classic Ingress](exercises/19-ingress-classic) | Networking | 1 | 1 | installs ingress-nginx |
+| 20 | [Pod Security Standards](exercises/20-pod-security-standards) | Troubleshooting | 2 | 1 | enforce vs audit vs warn |
+| 21 | [Jobs & CronJobs](exercises/21-jobs-cronjobs) | Workloads | 2 | 1 |  |
+| 22 | [PriorityClass & Preemption](exercises/22-priorityclass) | Workloads | 2 | 1 | forces a real preemption |
+| 23 | [Resource Requests Tuning](exercises/23-resource-requests-tuning) | Workloads | 2 | 2 | **pre-broken** (Pending pods) |
+| 24 | [PriorityClass via kubectl patch](exercises/24-priorityclass-patch) | Workloads | 2 | 1 |  |
+| 25 | [StorageClass: WaitForFirstConsumer](exercises/25-storage-waitforfirstconsumer) | Storage | 3 | 1 |  |
+| 26 | [cri-dockerd Runtime Switch](exercises/26-cri-dockerd-setup) | Cluster Arch | 2 | 2 | **advanced**, invasive; has a restore script |
+| 27 | [CNI: Tigera Operator & Calico](exercises/27-cni-tigera-install) | Cluster Arch | 2 | 2 | **advanced** — read the intro caveat |
+| 28 | [Complex NetworkPolicy](exercises/28-network-policy-complex) | Networking | 3 | 1 | spec-graded |
+| 29 | [Broken Cluster: API Server Cannot Reach etcd](exercises/29-troubleshoot-etcd-endpoint) | Troubleshooting | 1 | 1 | **pre-broken** |
+| 30 | [TLS Configuration Update](exercises/30-tls-configuration-update) | Workloads | 2 | 1 |  |
+| 31 | [Argo CD GitOps Setup](exercises/31-argocd-gitops-setup) | Cluster Arch | 2 | 1 | needs internet |
+
+Curriculum weights: Troubleshooting 30% · Cluster Architecture 25% · Networking 20% ·
+Workloads & Scheduling 15% · Storage 10%.
+
+**Pre-broken labs** (11, 23, 29, and Q5 of both mocks) start with something already wrong. In 29
+and Mock 01, `kubectl` itself doesn't work until you fix it. That's deliberate: it's the only way to
+practise dropping to `crictl`, `journalctl` and static-pod manifests.
+
+**Labs that download things** (07, 13, 15, 16, 19, 26, 27, 31) take longer to set up. If a download
+fails, the terminal says so when setup finishes.
+
+**Worth knowing before you start:**
+
+- **09 kubeadm upgrade** doesn't hardcode a version. It records the starting version and grades
+  "went up by one patch, on both nodes". You find the target with `apt-cache madison kubeadm`.
+- **26 cri-dockerd** really switches node01's runtime. If you wedge it, run
+  `bash /opt/restore-containerd.sh`.
+- **27 Tigera** runs on a cluster that already has a CNI, so Calico won't take over. The
+  Installation resource and CIDR matching are what's graded.
+- **15 Gateway API** has no controller, so `Programmed` stays `False`. Object correctness is graded.
+- **05 and 28** grade your NetworkPolicy specs rather than live traffic, because a CNI that doesn't
+  enforce policy would let a wrong answer pass.
+
+## Mock exams
+
+| Exam | Time | Points | Covers |
+|---|---|---|---|
+| [Mock Exam 01](mock-exams/mock-exam-01) | 35 min | 40 | RBAC, scheduling, NetworkPolicy, storage, control-plane repair |
+| [Mock Exam 02](mock-exams/mock-exam-02) | 40 min | 40 | Config injection, rollouts, Pod Security, node maintenance, kubelet repair |
+
+The mocks are graded like the CKA, not like the exercises:
+
+- **Partial credit.** Each question's points are split across its requirements.
+- **Hidden until you submit.** **Check** records your answer silently and always lets you move on,
+  so you can skip and come back. The final **Submit** step (or `exam-submit`) grades everything
+  against the final cluster state. Your report goes to `/opt/.exam/report.txt`, with a 66% pass mark.
+- **Shared-cluster safety net.** The real exam gives each question its own cluster. Here, if the API
+  server is still down at submit, Q1–Q4 keep the score from their last Check.
+- **Worked solutions** with explanations and docs links are on each exam's final page.
+- Run `remaining` in the terminal for the clock.
+
+---
+
+## For maintainers
+
+### Repository layout
+
+```
+exercises/            31 lab scenarios (Killercoda course "exercises")
+  NN-name/
+    index.json        title, steps, backend image (1 or 2 nodes)
+    intro.md          concept, what you'll do
+    background.sh     async setup: shared prelude + seeding/sabotage (generated prelude)
+    foreground.sh     blocks the terminal until setup finishes (generated)
+    stepN.md          task / checker / hint / solution
+    stepN-verify.sh   runs on Check; exit 0 = pass
+    finish.md         takeaways + docs
+mock-exams/           2 timed exams (Killercoda course "mock-exams")
+  mock-exam-NN/
+    grader.sh         the scoring rubric (embedded into background.sh by sync)
+    stepN-verify.sh   records the answer silently; step6 = submit
+tools/
+  sync.py             regenerates prelude, foreground.sh and embedded graders
+  validate.py         pre-push checks
+  new-scenario.sh     scaffolds a scenario from _template/
+  lib/
+    prelude.sh        shared setup helpers for every background.sh
+    foreground.sh     the "wait for setup" script
+    grader-lib.sh     CKA-style scoring engine for the mock exams
+_template/            scaffold for new scenarios
+structure.json        course order on Killercoda
+STUDY-PLAN.md         4-week plan that sequences the labs
+```
+
+### Publishing
+
+Killercoda rebuilds from this repo on every push to `main` (via the webhook added when the repo
+was linked in the Killercoda creator profile). Before pushing:
 
 ```bash
-python3 tools/sync.py      # regenerate shared prelude, foreground.sh, and domain copies
-python3 tools/validate.py
+python3 tools/sync.py       # regenerate shared/generated files
+python3 tools/validate.py   # fail fast on broken references
+git push origin main
 ```
 
-That catches the failure that wastes the most time — a `verify` script referenced in `index.json`
-that is missing or not executable. Killercoda publishes broken scenarios without complaint.
+Then check the latest sync under **Creator → Repository** on killercoda.com, and start a **new**
+session to test. Open sessions keep the old version.
 
-## The 31 exercises
+`validate.py` catches what Killercoda publishes without complaint: a referenced file that is missing
+or not executable, a script without a shebang, a scenario whose setup the terminal doesn't wait
+for, and `structure.json` paths that leave the course directory.
 
-| # | Scenario | Steps | Nodes | Notes |
-|---|---|---|---|---|
-| 01 | `01-pod-basics` | 2 | 1 | |
-| 02 | `02-multi-container-pod` | 1 | 1 | native sidecar (`restartPolicy: Always`) |
-| 03 | `03-configmap-secret` | 2 | 1 | |
-| 04 | `04-rbac` | 3 | 1 | includes the `deployments/scale` subresource trap |
-| 05 | `05-networkpolicy` | 1 | 1 | spec-graded |
-| 06 | `06-deployment-rollout` | 2 | 1 | |
-| 07 | `07-statefulset` | 2 | 1 | installs local-path provisioner |
-| 08 | `08-node-drain-cordon` | 2 | 2 | |
-| 09 | `09-kubeadm-upgrade` | 2 | 2 | **advanced** — needs apt access |
-| 10 | `10-static-pod` | 2 | 2 | |
-| 11 | `11-troubleshoot-cluster` | 1 | 2 | **pre-broken** |
-| 12 | `12-storage-pv-pvc` | 2 | 1 | |
-| 13 | `13-helm-install-upgrade` | 2 | 1 | needs internet |
-| 14 | `14-kustomize-overlays` | 1 | 1 | |
-| 15 | `15-gateway-api` | 1 | 1 | CRDs installed; no controller (see intro) |
-| 16 | `16-hpa` | 2 | 1 | installs metrics-server |
-| 17 | `17-kubectl-debug` | 2 | 1 | ephemeral containers + node debug |
-| 18 | `18-cri-dockerd-setup` | 2 | 2 | runtime prerequisites and CRI inspection |
-| 19 | `19-ingress-classic` | 1 | 1 | installs ingress-nginx |
-| 20 | `20-pod-security-standards` | 2 | 1 | enforce vs audit vs warn |
-| 21 | `21-jobs-cronjobs` | 2 | 1 | |
-| 22 | `22-priorityclass` | 2 | 1 | forces a real preemption |
-| 23 | `23-resource-requests-tuning` | 2 | 2 | **pre-broken** (Pending pods) |
-| 24 | `24-priorityclass-patch` | 2 | 1 | |
-| 25 | `25-storage-waitforfirstconsumer` | 3 | 1 | |
-| 26 | `26-cri-dockerd-setup` | 2 | 2 | **advanced**, invasive; has a restore script |
-| 27 | `27-cni-tigera-install` | 2 | 2 | **advanced** — read the intro caveat |
-| 28 | `28-network-policy-complex` | 3 | 1 | spec-graded |
-| 29 | `29-troubleshoot-etcd-endpoint` | 1 | 1 | **pre-broken** |
-| 30 | `30-tls-configuration-update` | 2 | 1 | |
-| 31 | `31-argocd-gitops-setup` | 2 | 1 | needs internet |
-
-Plus `mock-exams/mock-exam-01` (35 min, 40 pts) and `mock-exams/mock-exam-02` (40 min, 40 pts).
-
-### How the mock exams are graded
-
-The mocks grade the way the CKA does, not the way the exercises do:
-
-- **Partial credit.** Each question's points are split across its requirements. The rubric is
-  `mock-exams/<exam>/grader.sh`, and every `check <points> "<requirement>" <command>` line is one
-  line of the score report.
-- **Hidden until submit.** A step's **Check** records the answer silently and always lets you move
-  on, so you can skip and return. The final **Submit** step (or `exam-submit`) re-grades everything
-  against the final cluster state and writes `/opt/.exam/report.txt` with a 66% pass mark.
-- **Shared-cluster safety net.** The real exam gives each question its own cluster. Here, if the
-  API server is down at submit time, Q1–Q4 fall back to the score recorded at their last Check.
-- `tools/sync.py` combines `grader.sh` with `tools/lib/grader-lib.sh` and embeds the result in the
-  exam's `background.sh`, which installs it at `/opt/.exam/grade.sh`. Edit the rubric, then sync.
-
-### Pre-broken scenarios
-
-11, 23, 29 and both mock exams' Q5 arrive with something already wrong. In 29 and mock 01,
-`kubectl` itself does not work until you fix it. That is deliberate: it is the only way to practise
-dropping to `crictl` and `journalctl`, which is what the highest-scoring exam questions test.
-
-### Scenarios that need outbound internet
-
-13 (Helm charts), 15 (Gateway API CRDs), 16 (metrics-server), 19 (ingress-nginx), 26 (cri-dockerd),
-27 (Tigera), 31 (Argo CD), 07 (local-path provisioner). Killercoda VMs have internet, but pulls take
-time — each of those intros tells you what to wait for.
-
-### Scenarios worth flagging
-
-- **09 kubeadm-upgrade** does not hardcode a version. It records the cluster's starting version and
-  grades on "did it go up", so it survives whatever the image ships with. You discover the target
-  yourself with `apt-cache madison kubeadm`, which is the real skill.
-- **26 cri-dockerd** genuinely switches node01's container runtime. If you wedge it,
-  `bash /opt/restore-containerd.sh` reverts to containerd.
-- **27 Tigera** runs on a cluster that already has a CNI, so Calico will not take over the network.
-  The Installation resource and CIDR matching are what is graded, and the intro says so plainly.
-- **15 Gateway API** has no controller, so `Programmed` stays `False`. Object correctness is graded.
-- **05 and 28** grade your NetworkPolicy **specs**, not live packet drops, because a non-enforcing
-  CNI would otherwise let a wrong answer pass a traffic test.
-
-## Layout
-
-```
-exercises/           # all 31, in order — the main course
-domains/             # the same scenarios regrouped by CKA exam domain
-mock-exams/          # two timed, scored exams
-_template/           # scaffold for new scenarios
-tools/               # validate.py, new-scenario.sh
-```
-
-Killercoda only builds scenarios that live inside the course directory, so `domains/<domain>/` holds
-**generated copies** of the exercises listed in its `structure.json`. Never edit a copy: edit
-`exercises/<name>/` and run `tools/sync.py`, which rebuilds every copy. `validate.py` fails if a copy
-has drifted or a `structure.json` path contains `..`.
-
-## Anatomy of a scenario
-
-```
-04-rbac/
-├── index.json          # title, steps, which script runs when, backend image
-├── intro.md            # shown before the terminal is handed over
-├── background.sh       # runs async on host01; seeds or sabotages the cluster
-├── foreground.sh       # runs in the terminal; blocks until background.sh is done
-├── step1.md            # task, with <details> hint and solution
-├── step1-verify.sh     # runs on Check. exit 0 = pass
-└── finish.md           # what to carry into the exam
-```
-
-Rules learned the hard way:
-
-- `background.sh` runs **asynchronously**, so without a foreground script the learner gets a
-  terminal before any namespace, pod or install exists. Every scenario's `intro` therefore also runs
-  `foreground.sh`, which blocks until `/tmp/scenario-ready` appears. The shared prelude writes that
-  marker from an `EXIT` trap, so it appears even if setup fails; failures are listed in
-  `/tmp/scenario-failed` and shown in the terminal. The full trace is in `/var/log/scenario-setup.log`.
-- The shared prelude at the top of every `background.sh` comes from `tools/lib/prelude.sh`.
-  Edit it there and run `tools/sync.py`. It provides `wait_for_cluster`, `wait_node`, `wait_pods`,
-  `wait_deploy`, `retry` and `fail`. Wait for everything you create, and wrap network calls in
-  `retry`, so "ready" really means ready.
-- Don't ship scripts as Killercoda `assets`. Write them from `background.sh` with a heredoc, as the
-  mock exams do for `/opt/break.sh`. That keeps everything in one place and removes a delivery
-  mechanism that can fail silently.
-- Verify scripts run as root on `host01`. Set `KUBECONFIG=/root/.kube/config` explicitly.
-- Anything a verify script needs to know about the original state must be stashed during setup
-  (see `/opt/.scenario/` in 29, `/opt/.start-version` in 09). You cannot recover it afterwards.
-- `jq` is not guaranteed. Every background and verify script installs it if missing.
-- The executable bit matters. `git update-index --chmod=+x` if you edit through the web UI.
-
-## Writing more scenarios
+### Adding a scenario
 
 ```bash
 ./tools/new-scenario.sh exercises 32-etcd-snapshot-restore 2
 ```
 
-Scaffolds from `_template/`, writes the right number of steps into `index.json`, and registers it in
-that course's `structure.json`.
+This copies `_template/`, writes the steps into `index.json`, and registers the scenario in
+`exercises/structure.json`. Then write `background.sh` after the prelude marker, the step files in
+the format above, and the verify scripts.
 
-The one thing missing from the source repo that is genuinely worth adding:
-**`etcd-snapshot-restore`** — `etcdctl snapshot save`, destroy data, restore, repoint `--data-dir`.
-It is heavily examined and not covered by any of the 31.
+The most valuable missing lab is **etcd snapshot & restore** (`etcdctl snapshot save`, destroy
+data, restore, repoint `--data-dir`). It's heavily examined and none of the 31 cover it.
 
-### Verify-script conventions
+### Setup scripts (`background.sh`)
 
-Every `*-verify.sh` inlines the same assertion library, so each scenario folder is self-contained
-(Killercoda does not upload files that `index.json` never references).
+- It runs **asynchronously**. `foreground.sh` holds the terminal until `/tmp/scenario-ready`
+  exists. The prelude writes that marker from an `EXIT` trap, so it appears even when setup fails.
+  Failures are listed in `/tmp/scenario-failed` (shown to the learner), and the full trace is in
+  `/var/log/scenario-setup.log`.
+- Everything above `# ---- end prelude ----` is generated from `tools/lib/prelude.sh`. Edit it
+  there, then run `sync.py`.
+- Prelude helpers: `wait_for_cluster`, `wait_node node01` (2-node images), `wait_pods <ns>`,
+  `wait_deploy <ns> <name>`, `retry <n> <cmd>`, `fail "<msg>"`.
+- **Create every namespace a task names**, and wait for everything you create, so the learner never
+  starts before the scenario exists.
+- Don't use Killercoda `assets`. Write helper scripts from `background.sh` with a heredoc, as the
+  mock exams do for `/opt/break.sh`.
+- Anything a verify script needs about the original state must be saved during setup (see
+  `/opt/.scenario/` in 29 and `/opt/.start-version` in 09).
+
+### Verify scripts (exercises)
+
+They run as root on the control plane, and each one inlines the same small assertion library, so
+every scenario folder is self-contained:
 
 ```bash
-assert_eq "$got" "$want" "label"
-assert_ne "$got" "$bad" "label"
-assert_contains "$haystack" "$needle" "label"
-assert_ge "$n" 3 "label"
-assert_cmd "label" kubectl get nodes
-waitfor 30 kubectl get pod foo     # poll for up to 60s
-need "fatal message"               # print and exit 1 immediately
-done_or_die                        # last line of every verify script
+assert_eq "$got" "$want" "label"      assert_ne "$got" "$bad" "label"
+assert_contains "$hay" "$needle" "l"  assert_ge "$n" 3 "label"
+assert_cmd "label" kubectl get nodes  waitfor 30 kubectl get pod foo   # polls up to 60s
+need "fatal message"                  done_or_die                       # always the last line
 ```
 
-Write checks that catch **over-granting**, not just under-granting. `04-rbac` asserts that
-`can-i delete services` is `no`, because a learner who writes `verbs: ["*"]` would otherwise pass.
-That is the difference between a scenario that teaches and one that rubber-stamps.
+Write checks that catch **over-granting**, not just under-granting: `04-rbac` asserts that
+`can-i delete services` is `no`. And keep each step's "What the checker verifies" list in sync with
+its script.
 
-## Licence
+### Mock-exam rubrics
 
-Scenario code: MIT. Exercise content adapted from the upstream guide — check its licence before
-publishing publicly.
+`mock-exams/<exam>/grader.sh` defines one function per question, built from lines like:
+
+```bash
+check 2 "RoleBinding (not ClusterRoleBinding) ops/ci-log-access" <command that exits 0 on success>
+```
+
+Each question's points must add up to its weight. `sync.py` embeds the rubric plus
+`tools/lib/grader-lib.sh` into the exam's `background.sh`, which installs it as
+`/opt/.exam/grade.sh`.
+
+### Gotchas
+
+- The executable bit matters. If you edit through the GitHub web UI, run
+  `git update-index --chmod=+x <file>`.
+- Inside a ```` ```{{exec}} ```` block, never put a blocking command (`-w`, `watch`) before other
+  lines, because the later lines never run.
+- In `stepN.md`, leave a blank line after every `<summary>` line, or Killercoda won't render the
+  Markdown inside.
+
+## Credits & licence
+
+Exercise topics adapted from
+[theplatformlab/CKA-Certified-Kubernetes-Administrator](https://github.com/theplatformlab/CKA-Certified-Kubernetes-Administrator).
+Check its licence before redistributing that content. Scenario code: MIT.

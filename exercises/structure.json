@@ -1,6 +1,6 @@
 {
-  "title": "CKA — All 31 Exercises",
-  "description": "Every exercise from the CKA guide, as a graded hands-on scenario. In order.",
+  "title": "CKA Exercises — 31 Graded Labs",
+  "description": "Every CKA curriculum domain as a hands-on, auto-graded lab, with hints, worked solutions and kubernetes.io links. Do them in order or follow the study plan.",
   "items": [
     {
       "path": "01-pod-basics"

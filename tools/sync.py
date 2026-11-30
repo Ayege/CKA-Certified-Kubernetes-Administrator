@@ -4,12 +4,9 @@
 1. Rewrites the shared prelude at the top of every background.sh from tools/lib/prelude.sh.
 2. Copies tools/lib/foreground.sh into every scenario and wires it into index.json, so the
    terminal waits until background.sh has finished seeding the cluster.
-3. Rebuilds domains/<domain>/<scenario>/ as copies of exercises/<scenario>/.
-   Killercoda only builds scenarios that live inside the course directory, so the domain
-   courses cannot point at ../../exercises — they need real copies. Edit the exercise,
-   never the copy.
+3. Mock exams: embeds <exam>/grader.sh + tools/lib/grader-lib.sh into background.sh.
 """
-import json, os, pathlib, shutil, stat
+import json, pathlib, stat
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LIB = ROOT / "tools" / "lib"
@@ -80,22 +77,5 @@ for course in ("exercises", "mock-exams"):
         sync_scenario(d)
         embed_grader(d)
 sync_scenario(ROOT / "_template")
-
-domains = ROOT / "domains"
-for dom in scenario_dirs(domains):
-    st = json.loads((dom / "structure.json").read_text())
-    wanted = set()
-    for item in st["items"]:
-        name = pathlib.Path(item["path"]).name
-        item["path"] = name
-        wanted.add(name)
-        dst = dom / name
-        if dst.exists():
-            shutil.rmtree(dst)
-        shutil.copytree(ROOT / "exercises" / name, dst)
-    for child in dom.iterdir():  # drop copies of scenarios no longer listed
-        if child.is_dir() and child.name not in wanted:
-            shutil.rmtree(child)
-    (dom / "structure.json").write_text(json.dumps(st, indent=2, ensure_ascii=False) + "\n")
 
 print("synced")
