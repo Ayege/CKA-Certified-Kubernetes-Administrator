@@ -24,8 +24,8 @@ done_or_die() {
 }
 AS="--as=system:serviceaccount:exercise-04:dev-sa"
 assert_eq "$(kubectl auth can-i list deployments -n exercise-04 $AS 2>/dev/null)" "yes" "can list deployments"
-assert_eq "$(kubectl auth can-i patch deployments/scale -n exercise-04 $AS 2>/dev/null)" "yes" "can patch deployments/scale"
-assert_eq "$(kubectl auth can-i update deployments/scale -n exercise-04 $AS 2>/dev/null)" "yes" "can update deployments/scale"
+assert_eq "$(kubectl auth can-i patch deployments --subresource=scale -n exercise-04 $AS 2>/dev/null)" "yes" "can patch deployments/scale"
+assert_eq "$(kubectl auth can-i update deployments --subresource=scale -n exercise-04 $AS 2>/dev/null)" "yes" "can update deployments/scale"
 assert_eq "$(kubectl auth can-i delete deployments -n exercise-04 $AS 2>/dev/null)" "no" "cannot delete deployments"
 assert_eq "$(kubectl auth can-i list pods -n exercise-04 $AS 2>/dev/null)" "yes" "original pod rule intact"
 done_or_die
